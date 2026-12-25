@@ -1,0 +1,8 @@
+name: Bingung atau usul
+description: Ada yang sulit dipahami, atau ada fitur yang kurang
+labels: [usability]
+body:
+  - type: textarea
+    id: isi
+    attributes: { label: Ceritakan, description: "Kamu sedang mencoba apa, di halaman mana, dan bagian mana yang membingungkan atau kurang?" }
+    validations: { required: true }

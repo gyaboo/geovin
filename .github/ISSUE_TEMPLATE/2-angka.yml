@@ -1,0 +1,28 @@
+name: Angka tidak cocok (validasi teknis)
+description: Hasil Openhole berbeda dari hitungan tangan, software lain, atau buku
+labels: [validation]
+body:
+  - type: input
+    id: apa
+    attributes: { label: Besaran yang dicek, placeholder: "Sw Simandoux di 2.650 m, atau volume gas" }
+    validations: { required: true }
+  - type: textarea
+    id: masukan
+    attributes: { label: Semua masukan, description: "Metode, konstanta, batas (cutoff), kedalaman, dan satuannya. Tanpa ini hasilnya tidak bisa diulang." }
+    validations: { required: true }
+  - type: input
+    id: openhole
+    attributes: { label: Hasil Openhole }
+    validations: { required: true }
+  - type: input
+    id: pembanding
+    attributes: { label: Hasil pembanding }
+    validations: { required: true }
+  - type: textarea
+    id: sumber
+    attributes: { label: Asal pembanding, description: "Nama dan versi software, hitungan tangan (tulis langkahnya), atau buku dan halamannya." }
+    validations: { required: true }
+  - type: input
+    id: versi
+    attributes: { label: Versi Openhole, placeholder: "v0.3.0" }
+    validations: { required: true }

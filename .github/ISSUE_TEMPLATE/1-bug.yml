@@ -1,0 +1,23 @@
+name: Bug (ada yang rusak atau macet)
+description: Tombol tidak jalan, tampilan aneh, macet, atau pesan kesalahan
+labels: [bug]
+body:
+  - type: textarea
+    id: langkah
+    attributes: { label: Langkah sampai muncul, description: "Urut dari membuka program. Sebut nama halaman dan tombolnya.", placeholder: "1. File > Open the example wells\n2. Buka halaman Pay\n3. ..." }
+    validations: { required: true }
+  - type: textarea
+    id: hasil
+    attributes: { label: Yang terjadi dan yang diharapkan, description: "Tarik gambar layar ke kotak ini kalau ada." }
+    validations: { required: true }
+  - type: dropdown
+    id: ruang
+    attributes: { label: Ruang, options: [Logs, Seismic, 3D model, Menu atau berkas, Tidak yakin] }
+    validations: { required: true }
+  - type: input
+    id: versi
+    attributes: { label: Versi dan laptop, placeholder: "v0.3.0, Windows 11, RAM 8 GB" }
+    validations: { required: true }
+  - type: textarea
+    id: berkas
+    attributes: { label: Berkas yang dipakai, description: "Sebut namanya. Jangan unggah data yang bukan milikmu atau yang rahasia, karena halaman ini bisa dilihat semua orang." }

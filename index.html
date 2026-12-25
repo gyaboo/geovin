@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Openhole</title>
+<meta name="description" content="Open LAS files, work out shale, porosity and water saturation, and find the pay zones.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 0h16v16H0z' fill='%231d2b45'/%3E%3Cpath d='M0 6h16v4H0z' fill='%231c9a1c'/%3E%3Cpath d='M6 0v4l5 3-6 3 4 3v3' fill='none' stroke='%23ffd91a' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <h1>Openhole</h1>
+  <nav id="menus" aria-label="Menu"></nav>
+  <nav id="tabs" aria-label="Open wells"></nav>
+  <span id="pname" title="Project file"></span>
+  <button type="button" id="compare-btn" class="cmp">Compare wells</button>
+  <button type="button" id="undo" class="cmp" title="Undo (Ctrl+Z)" disabled>Undo</button>
+  <input type="file" id="file" multiple hidden>
+</header>
+<div class="drop" id="drop" role="menu" hidden></div>
+<nav class="ribbon" id="rail" aria-label="Pages"></nav>
+<p class="message" id="message" role="status" hidden></p>
+
+<main id="main">
+  <section class="core" aria-label="Whole well overview"><canvas id="core"></canvas></section>
+  <section class="log" id="log" tabindex="0" aria-label="Well log">
+    <div class="strip" id="strip"><div class="heads" id="heads"></div><div class="body" id="body"><canvas id="cv"></canvas><div class="ask" id="ask" hidden></div></div></div>
+  </section>
+  <section class="wells" id="wells" hidden aria-label="Wells side by side"><div class="wbar" id="wbar"></div><div class="wbody"><canvas id="wcv"></canvas></div></section>
+  <section class="stage" id="stage" hidden aria-label="Seismic and model"></section>
+  <div class="tools">
+    <div class="zoom" role="group" aria-label="Zoom">
+      <button type="button" id="out" title="Zoom out (minus key)">&minus;</button>
+      <input type="range" id="zoom" min="0" max="100" step="0.5" aria-label="Zoom level">
+      <button type="button" id="in" title="Zoom in (plus key)">+</button>
+    </div>
+    <button type="button" id="fit" title="Zoom all the way out (0 key)">Whole well</button>
+    <button type="button" id="back" title="Go back to the view before (Backspace)">Last view</button>
+    <label>Scale <select id="scale" title="Depth scale on a normal screen. The report prints at true scale."><option value=""></option><option value="200">1:200</option><option value="500">1:500</option><option value="1000">1:1,000</option><option value="2000">1:2,000</option></select></label>
+    <output id="range"></output>
+    <span class="hint">Drag depth to zoom, a track to mark a zone.</span>
+    <label class="lay">Layout <select id="layout"><option value="interp">Interpretation</option><option value="quick">Quicklook</option><option value="triple">Triple combo</option><option value="all">Everything</option><option value="own" hidden>My layout</option></select></label>
+  </div>
+  <aside id="panel"></aside>
+</main>
+<script src="js/las.js"></script>
+<script src="js/surfaces.js"></script>
+<script src="js/import.js"></script>
+<script src="js/petro.js"></script>
+<script src="js/segy.js"></script>
+<script src="js/seis.js"></script>
+<script src="js/practice.js"></script>
+<script src="js/draw.js"></script>
+<script src="examples/examples.js"></script>
+<script src="js/pages/qc.js"></script>
+<script src="js/pages/shift.js"></script>
+<script src="js/pages/survey.js"></script>
+<script src="js/pages/stats.js"></script>
+<script src="js/pages/facies.js"></script>
+<script src="js/pages/sure.js"></script>
+<script src="js/pages/report.js"></script>
+<script src="js/pages/tie.js"></script>
+<script src="js/pages/section.js"></script>
+<script src="js/pages/map.js"></script>
+<script src="js/model3d.js"></script>
+<script src="js/geostat.js"></script>
+<script src="js/reservoir.js"></script>
+<script src="js/pages/model.js"></script>
+<script src="js/pages/practice.js"></script>
+<script src="js/files.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
